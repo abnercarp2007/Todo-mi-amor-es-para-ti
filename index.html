@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<title>JHULIANA ❤️ ABNER</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(#ffd6ff,#e6ccff);
+display:flex;
+}
+
+#menu{
+width:220px;
+background:#b266ff;
+height:100vh;
+position:fixed;
+left:0;
+top:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding-top:20px;
+}
+
+#menu button{
+width:90%;
+margin:5px;
+padding:12px;
+border:none;
+border-radius:10px;
+background:white;
+color:#8a2be2;
+font-weight:bold;
+cursor:pointer;
+}
+
+#contenido{
+margin-left:230px;
+width:100%;
+padding:20px;
+}
+
+section{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+}
+
+input,textarea{
+padding:10px;
+margin:5px;
+border-radius:10px;
+border:1px solid #ccc;
+width:80%;
+}
+
+button{
+cursor:pointer;
+}
+
+h2{
+color:#8a2be2;
+}
+
+img{
+width:150px;
+margin:10px;
+border-radius:10px;
+}
+
+video{
+width:250px;
+margin:10px;
+border-radius:10px;
+}
+
+.videoItem{
+background:#f2f2f2;
+padding:10px;
+margin:10px;
+border-radius:10px;
+}
+
+.corazon{
+position:fixed;
+top:-10px;
+animation:caer 6s linear infinite;
+}
+
+.flor{
+position:fixed;
+top:-10px;
+animation:caer 8s linear infinite;
+}
+
+@keyframes caer{
+
+0%{transform:translateY(-10px)}
+
+100%{transform:translateY(110vh)}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div id="login" style="margin:auto;text-align:center">
+
+<h2>💜 Nuestra Página 💜</h2>
+
+<input type="password" id="clave" placeholder="Contraseña">
+
+<br><br>
+
+<button onclick="entrar()">Entrar</button>
+
+</div>
+
+
+<div id="pagina" style="display:none;width:100%">
+
+<div id="menu">
+
+<button onclick="ir('relacion')">❤️ Relación</button>
+
+<button onclick="ir('cumple')">🎂 Cumpleaños</button>
+
+<button onclick="ir('vernos')">🥺📜 Vernos</button>
+
+<button onclick="ir('cartas')">💌 Cartas</button>
+
+<button onclick="ir('fotos')">📸 Fotos</button>
+
+<button onclick="ir('videosGaleria')">📹 Videos</button>
+
+<button onclick="ir('videosLinks')">🎬 Links</button>
+
+<button onclick="ir('sorpresas')">🎁 Sorpresas</button>
+
+<button onclick="ir('timeline')">📜 Historia</button>
+
+</div>
+
+
+<div id="contenido">
+
+<h1>JHULIANA ❤️ ABNER</h1>
+
+
+<section id="relacion">
+
+<h2>❤️ NUESTRA RELACIÓN ❤️</h2>
+
+<p id="dias"></p>
+
+<p id="tiempo"></p>
+
+</section>
+
+
+<section id="cumple">
+
+<h2>🎂 CUMPLEAÑOS</h2>
+
+<p id="cumpleElla"></p>
+
+<p id="cumpleYo"></p>
+
+</section>
+
+
+<section id="vernos">
+
+<h2>🥺📜 DÍAS PARA VERNOS</h2>
+
+<input type="date" id="fechaVer">
+
+<button onclick="guardarFechaVer()">Guardar</button>
+
+<p id="diasVer"></p>
+
+</section>
+
+
+<section id="cartas">
+
+<h2>💌 CARTAS</h2>
+
+<textarea id="cartaTexto"></textarea>
+
+<br>
+
+<button onclick="guardarCarta()">Guardar Carta</button>
+
+<div id="cartasLista"></div>
+
+</section>
+
+
+<section id="fotos">
+
+<h2>📸 GALERÍA DE FOTOS</h2>
+
+<input type="file" id="fotoInput">
+
+<button onclick="subirFoto()">Subir Foto</button>
+
+<div id="galeria"></div>
+
+</section>
+
+
+<section id="videosGaleria">
+
+<h2>📹 VIDEOS DE NUESTRA GALERÍA</h2>
+
+<input type="file" id="videoArchivo" accept="video/*">
+
+<button onclick="subirVideo()">Subir Video</button>
+
+<div id="videosG"></div>
+
+</section>
+
+
+<section id="videosLinks">
+
+<h2>🎬 LINKS DE VIDEOS</h2>
+
+<input id="videoTitulo" placeholder="Titulo">
+
+<input id="videoLink" placeholder="Link">
+
+<button onclick="agregarVideo()">Agregar</button>
+
+<div id="listaVideos"></div>
+
+</section>
+
+
+<section id="sorpresas">
+
+<h2>🎁 SORPRESAS</h2>
+
+<input type="date" id="fechaSorpresa">
+
+<input id="textoSorpresa">
+
+<button onclick="guardarSorpresa()">Guardar</button>
+
+<div id="listaSorpresas"></div>
+
+</section>
+
+
+<section id="timeline">
+
+<h2>TODO LO QUE HEMOS PASADO JUNTOS DESDE EL 20 DE AGOSTO DEL 2022</h2>
+
+<textarea id="timelineTexto"></textarea>
+
+<br>
+
+<button onclick="guardarTimeline()">Guardar</button>
+
+</section>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+
+function entrar(){
+
+let clave=document.getElementById("clave").value;
+
+if(clave==="20/08/22JyA"){
+
+document.getElementById("login").style.display="none";
+document.getElementById("pagina").style.display="flex";
+
+}
+
+else{
+
+alert("Contraseña incorrecta");
+
+}
+
+}
+
+
+function ir(id){
+
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+
+}
+
+
+let inicio=new Date(2022,7,20);
+
+
+function calcularRelacion(){
+
+let hoy=new Date();
+
+let dias=Math.floor((hoy-inicio)/(1000*60*60*24));
+
+document.getElementById("dias").innerHTML=
+"Llevamos "+dias+" días juntos ❤️";
+
+
+let años=hoy.getFullYear()-inicio.getFullYear();
+let meses=hoy.getMonth()-inicio.getMonth();
+let d=hoy.getDate()-inicio.getDate();
+
+if(d<0){
+
+meses--;
+
+let ult=new Date(hoy.getFullYear(),hoy.getMonth(),0).getDate();
+
+d+=ult;
+
+}
+
+if(meses<0){
+
+años--;
+
+meses+=12;
+
+}
+
+document.getElementById("tiempo").innerHTML=
+años+" años, "+meses+" meses y "+d+" días";
+
+}
+
+calcularRelacion();
+
+setInterval(calcularRelacion,3600000);
+
+
+function diasCumple(m,d){
+
+let hoy=new Date();
+
+let año=hoy.getFullYear();
+
+let cumple=new Date(año,m-1,d);
+
+if(cumple<hoy) cumple=new Date(año+1,m-1,d);
+
+return Math.ceil((cumple-hoy)/(1000*60*60*24));
+
+}
+
+
+function actualizarCumples(){
+
+let d1=diasCumple(3,10);
+let d2=diasCumple(6,12);
+
+document.getElementById("cumpleElla").innerHTML=
+"FALTAN "+d1+" DÍAS PARA TU CUMPLEAÑOS MI VIDA ❤️";
+
+document.getElementById("cumpleYo").innerHTML=
+"FALTAN "+d2+" DIAS PARA MI CUMPLEAÑOS 🤩";
+
+}
+
+setInterval(actualizarCumples,3600000);
+
+actualizarCumples();
+
+
+function corazones(){
+
+let c=document.createElement("div");
+
+c.className="corazon";
+
+c.innerHTML="❤️";
+
+c.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),6000);
+
+}
+
+setInterval(corazones,400);
+
+
+function flores(){
+
+let f=document.createElement("div");
+
+f.className="flor";
+
+f.innerHTML="🌸";
+
+f.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),8000);
+
+}
+
+setInterval(flores,1200);
+
+
+</script>
+
+</body>
+</html>
